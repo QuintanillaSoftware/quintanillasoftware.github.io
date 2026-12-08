@@ -39,6 +39,8 @@ DETALLES = {
         "texto": "Una estrella por fila, una por columna y una por zona, sin que se toquen. Al resolver el tablero nace una constelación real del cielo nocturno.",
         "chips": ["Constelaciones reales", "6 culturas ancestrales", "Contra el reloj"],
         "acento": "#F2C14E",
+        # Video promocional (partida real grabada en el emulador). Quita esta línea para ocultarlo.
+        "video": ("constelia/constelia-promo-v0.9.0.mp4", "constelia/constelia-promo-v0.9.0.jpg"),
     },
     "anil": {
         "nombre": "Añil",
@@ -131,6 +133,7 @@ h2{font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spac
 .juego h3{font-size:38px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
 .juego p{color:#D3DAEE;margin:0 0 22px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 30px}
+.juego video.promo{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;margin:0 0 26px;background:#05060F;border:1px solid rgba(244,247,252,.1);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
 .chips li{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(244,247,252,.08);border:1px solid rgba(244,247,252,.1)}
 .pie-juego{margin-top:auto;align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(244,247,252,.1);font-size:14px}
 .estado{display:inline-flex;align-items:center;gap:8px;color:var(--niebla)}
@@ -270,13 +273,18 @@ def portada(E, JUEGOS, F):
         d = DETALLES[clave]
         c1, c2, _ = j["color"]
         chips = "".join(f"<li>{e(t)}</li>" for t in d["chips"])
+        video = ""
+        if d.get("video"):
+            src, poster = d["video"]
+            video = (f'<video class="promo" src="{e(src)}" poster="{e(poster)}" controls playsinline preload="none" '
+                     f'aria-label="Video: así se juega {e(d["nombre"])}"></video>\n')
         tarjetas.append(f"""<article class="juego aparece" style="--c1:{c1};--c2:{c2};--acento:{d['acento']}">
 {ICONOS[clave]}
 <p class="tipo">{e(d['tipo'])}</p>
 <h3>{e(d['nombre'])}</h3>
 <p>{e(d['texto'])}</p>
 <ul class="chips">{chips}</ul>
-<div class="pie-juego"><span class="estado">Próximamente en Google Play</span><a href="{clave}/privacidad.html">Política de privacidad</a></div>
+{video}<div class="pie-juego"><span class="estado">Próximamente en Google Play</span><a href="{clave}/privacidad.html">Política de privacidad</a></div>
 </article>""")
     privacidad = "".join(f'<li><a href="{k}/privacidad.html">Privacidad de {e(DETALLES[k]["nombre"])}</a></li>' for k in JUEGOS)
     correo = e(E["correo"])
