@@ -54,7 +54,7 @@ CSS = """
 @font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(assets/fonts/inter_700.ttf) format("truetype")}
 :root{--pulso:#3458F5;--lima:#D1F53A;--grafito:#101827;--niebla:#F4F7FC;--tenue:#A9B4CC;--linea:rgba(244,247,252,.10)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--grafito);color:var(--niebla);font:500 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 ::selection{background:var(--lima);color:var(--grafito)}
@@ -130,6 +130,21 @@ h2{font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spac
 .contacto{text-align:center;padding:140px 0}
 .contacto h2{max-width:14ch;margin:14px auto 22px}
 .contacto p{color:var(--tenue);margin:0 auto 36px;max-width:480px}
+/* Formulario */
+.formulario{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px;margin:0 auto;text-align:left}
+.formulario label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--tenue)}
+.formulario .ancho{grid-column:1/-1}
+.formulario input,.formulario select,.formulario textarea{font:500 16px/1.4 inherit;font-family:inherit;color:var(--niebla);background:rgba(244,247,252,.04);border:1.5px solid rgba(244,247,252,.14);border-radius:14px;padding:13px 15px;transition:border-color .2s,background .2s}
+.formulario textarea{resize:vertical;min-height:130px}
+.formulario select option{background:var(--grafito)}
+.formulario :is(input,select,textarea):focus{outline:none;border-color:var(--lima);background:rgba(209,245,58,.04)}
+.formulario .invalido{border-color:#FF6B6B}
+.formulario button{justify-content:center;border:0;cursor:pointer;font-family:inherit}
+.formulario button:disabled{opacity:.6;cursor:wait}
+.aviso{margin:0;min-height:1.5em;text-align:center;color:var(--lima)!important}
+.alterno{margin:28px auto 0!important;font-size:15px}
+.alterno a{color:var(--lima)}
+@media (max-width:600px){.formulario{grid-template-columns:1fr}}
 .correo{font-size:clamp(20px,3vw,30px);font-weight:700;color:var(--lima);text-decoration:none;border-bottom:2px solid rgba(209,245,58,.35);padding-bottom:4px;transition:border-color .2s}
 .correo:hover{border-color:var(--lima)}
 footer{border-top:1px solid var(--linea);padding:36px 0;font-size:14px;color:var(--tenue)}
@@ -175,11 +190,25 @@ JS = """
   addEventListener('resize',function(){tam();if(quieto)dib()});
   addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top},{passive:true});
   tam();dib();
+  var f=document.getElementById('contacto-form'),av=f.querySelector('.aviso'),bt=f.querySelector('button');
+  f.addEventListener('submit',function(ev){ev.preventDefault();
+    var ok=true;f.querySelectorAll('[required]').forEach(function(el){var v=el.checkValidity();el.classList.toggle('invalido',!v);if(!v)ok=false});
+    if(!ok){av.textContent='Revisa los campos marcados.';return}
+    var d={nombre:f.nombre.value.trim(),correo:f.correo.value.trim(),motivo:f.motivo.value,mensaje:f.mensaje.value.trim()};
+    var acc=f.dataset.accion,ids=f.dataset.campos.split(',');
+    if(!acc||ids.some(function(i){return !i})){
+      location.href='mailto:'+f.dataset.correo+'?subject='+encodeURIComponent(d.motivo+' · '+d.nombre)+'&body='+encodeURIComponent(d.mensaje+'\\n\\n'+d.nombre+' <'+d.correo+'>');
+      av.textContent='Se abrió tu app de correo con el mensaje listo para enviar.';return}
+    var b=new URLSearchParams();['nombre','correo','motivo','mensaje'].forEach(function(k,i){b.append(ids[i],d[k])});
+    bt.disabled=true;av.textContent='Enviando…';
+    fetch(acc,{method:'POST',mode:'no-cors',body:b}).then(function(){f.reset();av.textContent='¡Gracias! Recibimos tu mensaje y te responderemos pronto.'})
+      .catch(function(){av.textContent='No se pudo enviar. Escríbenos a '+f.dataset.correo+'.'}).finally(function(){bt.disabled=false});
+  });
 })();
 """
 
 
-def portada(E, JUEGOS):
+def portada(E, JUEGOS, F):
     e = html.escape
     tarjetas = []
     for clave, j in JUEGOS.items():
@@ -196,14 +225,15 @@ def portada(E, JUEGOS):
 </article>""")
     privacidad = "".join(f'<li><a href="{k}/privacidad.html">Privacidad de {e(DETALLES[k]["nombre"])}</a></li>' for k in JUEGOS)
     correo = e(E["correo"])
+    campos = ",".join(F[k] for k in ("nombre", "correo", "motivo", "mensaje"))
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(E['nombre'])} · Ideas que cobran vida</title>
-<meta name="description" content="Estudio independiente de videojuegos de {e(E['pais'])}. Creadores de Constelia y Añil, puzles de lógica para Android.">
+<meta name="description" content="Estudio independiente de desarrollo de videojuegos y aplicaciones móviles de {e(E['pais'])}. Creadores de Constelia y Añil, puzles de lógica para Android.">
 <meta name="theme-color" content="#101827">
 <meta property="og:title" content="{e(E['nombre'])}">
-<meta property="og:description" content="Ideas que cobran vida. Estudio independiente de videojuegos de {e(E['pais'])}.">
+<meta property="og:description" content="Ideas que cobran vida. Desarrollo independiente de videojuegos y apps móviles desde {e(E['pais'])}.">
 <meta property="og:image" content="assets/qs-logo.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter_700.ttf" as="font" type="font/ttf" crossorigin>
@@ -217,9 +247,9 @@ def portada(E, JUEGOS):
 <header class="portada">
 <canvas id="cielo" aria-hidden="true"></canvas>
 <div class="envoltura">
-<span class="etiqueta">Estudio independiente · {e(E['pais'])}</span>
+<span class="etiqueta">Desarrollo independiente de apps móviles · {e(E['pais'])}</span>
 <h1>Ideas que cobran <em>vida.</em></h1>
-<p class="intro">Creamos videojuegos, tecnología y soluciones informáticas. Puzles de lógica cuidados al detalle, que respetan tu tiempo y tu privacidad.</p>
+<p class="intro">Diseñamos y desarrollamos videojuegos y aplicaciones móviles. Puzles de lógica cuidados al detalle, que respetan tu tiempo y tu privacidad.</p>
 <div class="acciones"><a class="boton lleno" href="#juegos">Conoce nuestros juegos <span aria-hidden="true">→</span></a><a class="boton borde" href="#contacto">Escríbenos</a></div>
 </div>
 </header>
@@ -236,15 +266,15 @@ def portada(E, JUEGOS):
 <section class="principios"><div class="envoltura rejilla">
 <div class="principio aparece"><span class="num">01</span><h3>Nunca mientras juegas</h3><p>Ningún anuncio en los primeros niveles ni a mitad de partida. Los vídeos con recompensa son siempre opcionales.</p></div>
 <div class="principio aparece"><span class="num">02</span><h3>Tu progreso es tuyo</h3><p>Sin cuentas ni registro. Tus partidas se guardan en tu teléfono, no en nuestros servidores.</p></div>
-<div class="principio aparece"><span class="num">03</span><h3>Hecho en {e(E['pais'])}</h3><p>Diseño, código, arte y música propios, creados con cariño desde Centroamérica para el mundo.</p></div>
+<div class="principio aparece"><span class="num">03</span><h3>Hecho en {e(E['pais'])}</h3><p>Diseño, código, arte y música propios, desarrollados de forma independiente desde Centroamérica para el mundo.</p></div>
 </div></section>
 
 <section id="estudio"><div class="envoltura estudio">
 <div class="aparece"><span class="etiqueta">El estudio</span><h2>Un estudio pequeño con ideas grandes.</h2>
-<p><strong>{e(E['nombre'])}</strong> es un estudio independiente de {e(E['pais'])} fundado por <strong>Aldo M. Quintanilla</strong>. Hacemos videojuegos, tecnología y soluciones informáticas con una regla sencilla: si no nos encanta jugarlo, no sale.</p></div>
+<p><strong>{e(E['nombre'])}</strong> es un estudio independiente de {e(E['pais'])} dedicado al desarrollo de aplicaciones móviles: videojuegos, herramientas y soluciones a la medida para Android. Trabajamos con una regla sencilla: si no nos encanta usarlo, no sale.</p></div>
 <div class="tarjeta aparece">
 <img src="assets/qs-logo.png" alt="{e(E['nombre'])}" width="720" height="150">
-<dl><dt>Fundador</dt><dd>Aldo M. Quintanilla</dd><dt>Sede</dt><dd>{e(E['pais'])}</dd><dt>Hacemos</dt><dd>Videojuegos · Tecnología · Software</dd></dl>
+<dl><dt>Hacemos</dt><dd>Videojuegos y apps móviles</dd><dt>Plataforma</dt><dd>Android</dd><dt>Sede</dt><dd>{e(E['pais'])}</dd></dl>
 <div class="lema">Ideas que cobran vida.</div>
 </div>
 </div></section>
@@ -252,8 +282,16 @@ def portada(E, JUEGOS):
 <section id="contacto" class="contacto"><div class="envoltura aparece">
 <span class="etiqueta">Contacto</span>
 <h2>¿Tienes una idea o una duda?</h2>
-<p>Soporte de nuestros juegos, prensa o colaboraciones: escríbenos y te respondemos personalmente.</p>
-<a class="correo" href="mailto:{correo}">{correo}</a>
+<p>Soporte de nuestros juegos, una app a la medida, prensa o colaboraciones: cuéntanos y te respondemos.</p>
+<form id="contacto-form" class="formulario" data-accion="{e(F['accion'])}" data-correo="{correo}" data-campos="{e(campos)}" novalidate>
+<label>Nombre<input name="nombre" autocomplete="name" required maxlength="120"></label>
+<label>Correo<input name="correo" type="email" autocomplete="email" required maxlength="160"></label>
+<label class="ancho">Motivo<select name="motivo"><option>Soporte de un juego</option><option>Quiero una app</option><option>Prensa</option><option>Colaboración</option><option>Otro</option></select></label>
+<label class="ancho">Mensaje<textarea name="mensaje" rows="5" required maxlength="3000"></textarea></label>
+<button class="boton lleno ancho" type="submit">Enviar mensaje <span aria-hidden="true">→</span></button>
+<p class="aviso ancho" role="status" aria-live="polite"></p>
+</form>
+<p class="alterno">O escríbenos directamente a <a href="mailto:{correo}">{correo}</a></p>
 </div></section>
 </main>
 

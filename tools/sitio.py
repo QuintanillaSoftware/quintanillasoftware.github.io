@@ -14,11 +14,20 @@ import html, os
 
 ESTUDIO = {
     "nombre": "Quintanilla Software",
-    "dueno": "Aldo Moisés Quintanilla Quintanilla",
     "pais": "El Salvador",
     "correo": "quintanillasoftware@gmail.com",
     "web": "https://amoisesquintanilla-create.github.io",  # dominio del sitio (raíz)
     "admob_pub": "pub-0000000000000000",                  # SUPUESTO: tu ID de editor de AdMob
+}
+# Formulario de contacto (Google Forms, gratis; las respuestas quedan en una hoja de Google de la cuenta del estudio).
+# Mientras "accion" esté vacío, la portada muestra el formulario pero lo envía por correo (mailto).
+# Para activarlo: crea el formulario, abre "Obtener enlace prellenado" y copia aquí el ID del formulario y los entry.NNN.
+FORMULARIO = {
+    "accion": "",        # p. ej. "https://docs.google.com/forms/d/e/XXXXXXXX/formResponse"
+    "nombre": "",        # p. ej. "entry.111111111"
+    "correo": "",
+    "motivo": "",
+    "mensaje": "",
 }
 ACTUALIZADO = "8 de diciembre de 2026"
 E = ESTUDIO
@@ -49,8 +58,8 @@ JUEGOS = {
 def secciones(j):
     s = [
         ("Quiénes somos", [
-            f"{j['titulo']} (en adelante, «{j['corto']}» o «el juego») es una aplicación de {E['nombre']}, estudio independiente de "
-            f"{E['dueno']}, con sede en {E['pais']}. Esta política explica qué datos usa el juego, para qué y qué opciones tienes.",
+            f"{j['titulo']} (en adelante, «{j['corto']}» o «el juego») es una aplicación de {E['nombre']}, estudio independiente de desarrollo "
+            f"de aplicaciones móviles con sede en {E['pais']}. Esta política explica qué datos usa el juego, para qué y qué opciones tienes.",
             f"Contacto para cualquier pregunta sobre privacidad: {E['correo']}.",
         ]),
         ("Resumen", [
@@ -159,7 +168,7 @@ for clave, j in JUEGOS.items():
         f"{html.escape(j['titulo'])} · {html.escape(E['nombre'])} · Última actualización: {ACTUALIZADO}",
         "\n".join(cuerpo), j["color"]))
 
-escribe("index.html", portada(E, JUEGOS))
+escribe("index.html", portada(E, JUEGOS, FORMULARIO))
 escribe("assets/favicon.svg", FAVICON)
 
 # app-ads.txt: formato oficial de AdMob (f08c47fec0942fa0 es el ID fijo de Google).
