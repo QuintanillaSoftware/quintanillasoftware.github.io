@@ -23,11 +23,11 @@ ESTUDIO = {
 # Mientras "accion" esté vacío, la portada muestra el formulario pero lo envía por correo (mailto).
 # Para activarlo: crea el formulario, abre "Obtener enlace prellenado" y copia aquí el ID del formulario y los entry.NNN.
 FORMULARIO = {
-    "accion": "",        # p. ej. "https://docs.google.com/forms/d/e/XXXXXXXX/formResponse"
-    "nombre": "",        # p. ej. "entry.111111111"
-    "correo": "",
-    "motivo": "",
-    "mensaje": "",
+    "accion": "https://docs.google.com/forms/d/e/1FAIpQLSf5iny_AR0R4YeOAcI7pU2qyffwgzp2TT3BPCFZXuPWZpup9A/formResponse",
+    "nombre": "entry.1903423180",
+    "correo": "entry.1338607389",
+    "motivo": "entry.653294348",
+    "mensaje": "entry.737631068",
 }
 ACTUALIZADO = "8 de diciembre de 2026"
 E = ESTUDIO
