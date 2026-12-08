@@ -17,7 +17,7 @@ ESTUDIO = {
     "pais": "El Salvador",
     "correo": "quintanillasoftware@gmail.com",
     "web": "https://amoisesquintanilla-create.github.io",  # dominio del sitio (raíz)
-    "admob_pub": "pub-0000000000000000",                  # SUPUESTO: tu ID de editor de AdMob
+    "admob_pub": "pub-9894473702256116",                  # ID de editor de AdMob
 }
 # Formulario de contacto (Google Forms, gratis; las respuestas quedan en una hoja de Google de la cuenta del estudio).
 # Mientras "accion" esté vacío, la portada muestra el formulario pero lo envía por correo (mailto).
