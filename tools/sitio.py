@@ -16,7 +16,7 @@ ESTUDIO = {
     "nombre": "Quintanilla Software",
     "dueno": "Aldo Moisés Quintanilla Quintanilla",
     "pais": "El Salvador",
-    "correo": "quintanillasoftware.soporte@gmail.com",   # SUPUESTO: créalo y cámbialo aquí
+    "correo": "quintanillasoftware@gmail.com",
     "web": "https://amoisesquintanilla-create.github.io",  # dominio del sitio (raíz)
     "admob_pub": "pub-0000000000000000",                  # SUPUESTO: tu ID de editor de AdMob
 }
