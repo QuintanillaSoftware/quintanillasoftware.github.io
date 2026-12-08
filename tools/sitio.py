@@ -106,13 +106,15 @@ def secciones(j):
     ]
     return s
 
-CSS = """body{{margin:0;background:linear-gradient({a},{b}) fixed;color:#E8ECFF;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+CSS = """body{{margin:0;background:linear-gradient({a},{b}) fixed;color:#E8ECFF;font:500 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
 main{{max-width:760px;margin:0 auto;padding:32px 20px 60px}}
 h1{{color:{c};font-size:28px;letter-spacing:.04em;margin:0 0 4px}}
 h2{{color:{c};font-size:19px;margin:28px 0 6px;letter-spacing:.03em}}
 .sub{{color:#C9D0F0}} a{{color:{c}}}
 .juego{{border:1px solid #2A3570;border-radius:12px;padding:14px 18px;margin:16px 0}}
 footer{{margin-top:36px;color:#C9D0F0;font-size:15px;border-top:1px solid #2A3570;padding-top:14px}}"""
+
+from portada import portada, FAVICON
 
 def enlaza(texto):
     e = html.escape(texto)
@@ -126,9 +128,14 @@ def pagina(titulo, sub, cuerpo, colores):
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
+@font-face{{font-family:Inter;font-weight:500;font-display:swap;src:url(../assets/fonts/inter_500.ttf) format("truetype")}}
+@font-face{{font-family:Inter;font-weight:700;font-display:swap;src:url(../assets/fonts/inter_700.ttf) format("truetype")}}
 {CSS.format(a=a, b=b, c=c)}
+.marca{{display:block;margin:0 0 28px}} .marca img{{width:220px;height:auto;display:block}}
 </style></head><body><main>
+<a class="marca" href="../" aria-label="Volver a Quintanilla Software"><img src="../assets/qs-logo.png" alt="Quintanilla Software" width="720" height="150"></a>
 <h1>{html.escape(titulo)}</h1>
 <p class="sub">{sub}</p>
 {cuerpo}
@@ -152,13 +159,8 @@ for clave, j in JUEGOS.items():
         f"{html.escape(j['titulo'])} · {html.escape(E['nombre'])} · Última actualización: {ACTUALIZADO}",
         "\n".join(cuerpo), j["color"]))
 
-tarjetas = "\n".join(
-    f'<div class="juego"><h2>{html.escape(j["titulo"])}</h2><p>{html.escape(j["lema"])}</p>'
-    f'<p><a href="{clave}/privacidad.html">Política de privacidad</a></p></div>'
-    for clave, j in JUEGOS.items())
-escribe("index.html", pagina(E["nombre"], "Estudio independiente de videojuegos de El Salvador. Ideas que cobran vida.",
-                             tarjetas + f'\n<p>Soporte: <a href="mailto:{E["correo"]}">{E["correo"]}</a></p>',
-                             ("#101827", "#0B1026", "#D1F53A")))
+escribe("index.html", portada(E, JUEGOS))
+escribe("assets/favicon.svg", FAVICON)
 
 # app-ads.txt: formato oficial de AdMob (f08c47fec0942fa0 es el ID fijo de Google).
 escribe("app-ads.txt", f"google.com, {E['admob_pub']}, DIRECT, f08c47fec0942fa0\n")
