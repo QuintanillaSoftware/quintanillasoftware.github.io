@@ -20,23 +20,24 @@ ICONOS = {
 <g fill="#F2C14E"><path class="estrella" d="M36 55l2.52 6.48L45 64l-6.48 2.52L36 73l-2.52-6.48L27 64l6.48-2.52z"/>
 <path class="estrella" d="M54 29l3.08 7.92L65 40l-7.92 3.08L54 51l-3.08-7.92L43 40l7.92-3.08z"/>
 <path class="estrella" d="M73 50l2.24 5.76L81 58l-5.76 2.24L73 66l-2.24-5.76L65 58l5.76-2.24z"/></g></svg>""",
-    # Tres tubos de ensayo con tintes ordenados.
-    "anil": """<svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2A6C"/><stop offset="1" stop-color="#0B1233"/></linearGradient>
-<clipPath id="t1"><path d="M28 26h14v50a7 7 0 0 1-14 0z"/></clipPath><clipPath id="t2"><path d="M47 26h14v50a7 7 0 0 1-14 0z"/></clipPath><clipPath id="t3"><path d="M66 26h14v50a7 7 0 0 1-14 0z"/></clipPath></defs>
+    # Icono de la app (v0.3.0): tela teñida de añil por dobleces, con la franja blanca del amarre y su cordón.
+    "anil": """<svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2A6C"/><stop offset="1" stop-color="#0B1233"/></linearGradient></defs>
 <rect width="108" height="108" rx="24" fill="url(#ga)"/>
-<g clip-path="url(#t1)"><rect x="28" y="38" width="14" height="46" fill="#3458F5"/><rect x="28" y="54" width="14" height="30" fill="#2B3FC0"/></g>
-<g clip-path="url(#t2)"><rect class="tinte" x="47" y="46" width="14" height="38" fill="#E9B949"/></g>
-<g clip-path="url(#t3)"><rect x="66" y="30" width="14" height="54" fill="#C2417A"/><rect x="66" y="58" width="14" height="26" fill="#8E2C5C"/></g>
-<g fill="none" stroke="#F4F7FC" stroke-opacity=".7" stroke-width="1.6"><path d="M28 26h14v50a7 7 0 0 1-14 0zM47 26h14v50a7 7 0 0 1-14 0zM66 26h14v50a7 7 0 0 1-14 0z"/></g>
-<path stroke="#F4F7FC" stroke-width="2.4" stroke-linecap="round" d="M25 26h20M44 26h20M63 26h20"/></svg>""",
+<g transform="translate(54 54) scale(1.4) translate(-54 -58.5)"><g class="tela"><path fill="#F1E9D8" d="M34 32h40v44H34z"/>
+<path fill="#223A80" d="M34 32h40v9H34zM34 67h40v9H34z"/>
+<path fill="#4D72B9" d="M34 41h40v7H34zM34 60h40v7H34z"/>
+<path fill="#93B6DE" d="M34 48h16v12H34zM58 48h16v12H58z"/></g>
+<path stroke="#C8955A" stroke-width="3" stroke-linecap="round" d="M54 28v52"/>
+<path class="cordon" fill="none" stroke="#C8955A" stroke-width="2.2" stroke-linecap="round" d="M54 80q-4 6-2 10M54 80q4 6 3 11"/>
+<circle cx="54" cy="26" r="3" fill="#F0B43C"/></g></svg>""",
 }
 
 # Lo que hace especial a cada juego (tomado de su ficha; cámbialo aquí).
 DETALLES = {
     "constelia": {
         "nombre": "Constelia",
-        "tipo": "Puzle de estrellas",
-        "texto": "Una estrella por fila, una por columna y una por zona, sin que se toquen. Al resolver el tablero nace una constelación real del cielo nocturno.",
+        "tipo": "Puzzle de estrellas",
+        "texto": "Una estrella por fila, una por columna y una por región de color, sin que se toquen. Al resolver el tablero nace una constelación real del cielo nocturno.",
         "chips": ["Constelaciones reales", "6 culturas ancestrales", "Contra el reloj"],
         "acento": "#F2C14E",
         # Video promocional (partida real grabada en el emulador). Quita esta línea para ocultarlo.
@@ -44,9 +45,9 @@ DETALLES = {
     },
     "anil": {
         "nombre": "Añil",
-        "tipo": "Color Sort Puzzle",
-        "texto": "Ordena los tintes del taller en el menor número de movimientos. Cada nivel tiene un par perfecto, y cada día llega un Tinte del día nuevo.",
-        "chips": ["Par perfecto en cada nivel", "Tinte del día", "Patrones y rutas"],
+        "tipo": "Puzzle de teñido",
+        "texto": "Dobla, amarra y tiñe la tela en la tina de añil para lograr el diseño de cada encargo. Hay que pensar al revés: el dibujo solo aparece al abrir la tela.",
+        "chips": ["Teñido tradicional salvadoreño", "Encargo del día", "Niveles sin fin"],
         "acento": "#E9B949",
     },
 }
@@ -145,8 +146,8 @@ h2{font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spac
 .estrella{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
 .juego:hover .traza,.juego.visto .traza{stroke-dashoffset:0}
 .juego:hover .estrella{transform:scale(1.18) rotate(45deg)}
-.tinte{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
-.juego:hover .tinte{transform:translateY(-14px)}
+.tela{transform-origin:54px 54px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.juego:hover .tela{transform:rotate(-4deg) scale(1.04)}
 /* Principios */
 .principios{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);background:radial-gradient(ellipse at 50% 0%,rgba(52,88,245,.16),transparent 70%)}
 .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px}
@@ -293,7 +294,7 @@ def portada(E, JUEGOS, F):
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(E['nombre'])} · Ideas que cobran vida</title>
-<meta name="description" content="Estudio independiente de desarrollo de videojuegos y aplicaciones móviles de {e(E['pais'])}. Creadores de Constelia y Añil, puzles de lógica para Android.">
+<meta name="description" content="Estudio independiente de desarrollo de videojuegos y aplicaciones móviles de {e(E['pais'])}. Creadores de Constelia y Añil, puzzles de lógica para Android.">
 <meta name="theme-color" content="#101827">
 <meta property="og:title" content="{e(E['nombre'])}">
 <meta property="og:description" content="Ideas que cobran vida. Desarrollo independiente de videojuegos y apps móviles desde {e(E['pais'])}.">
@@ -315,7 +316,7 @@ def portada(E, JUEGOS, F):
 <div class="envoltura">
 <span class="etiqueta entra" style="--d:.05s">Desarrollo independiente de apps móviles · {e(E['pais'])}</span>
 <h1><span class="p" style="--i:0">Ideas</span> <span class="p" style="--i:1">que</span> <span class="p" style="--i:2">cobran</span> <span class="p" style="--i:3"><em>vida.</em></span></h1>
-<p class="intro entra" style="--d:.75s">Diseñamos y desarrollamos videojuegos y aplicaciones móviles. Puzles de lógica cuidados al detalle, que respetan tu tiempo y tu privacidad.</p>
+<p class="intro entra" style="--d:.75s">Diseñamos y desarrollamos videojuegos y aplicaciones móviles. Puzzles de lógica cuidados al detalle, que respetan tu tiempo y tu privacidad.</p>
 <div class="acciones entra" style="--d:.95s"><a class="boton lleno iman" href="#juegos"><span>Conoce nuestros juegos</span> <span class="flecha" aria-hidden="true">→</span></a><a class="boton borde iman" href="#contacto"><span>Escríbenos</span></a></div>
 </div>
 <a class="bajar" href="#juegos" aria-label="Bajar a los juegos"><span></span></a>
@@ -323,15 +324,15 @@ def portada(E, JUEGOS, F):
 
 <main>
 <section id="juegos"><div class="envoltura">
-<div class="cabecera aparece"><div><span class="etiqueta">Nuestros juegos</span><h2>Pequeños retos,<br>gran detalle.</h2></div>
-<p>Cada juego nace de una idea simple y se pule hasta que cada nivel tenga una solución elegante.</p></div>
+<div class="cabecera aparece"><div><span class="etiqueta">Nuestros juegos</span><h2>Pequeños retos,<br>grandes detalles.</h2></div>
+<p>Cada juego nace de una idea simple y se pule hasta que cada nivel tenga una solución fascinante.</p></div>
 <div class="juegos">
 {chr(10).join(tarjetas)}
 </div>
 </div></section>
 
 <section class="principios"><div class="envoltura rejilla">
-<div class="principio aparece"><span class="num">01</span><h3>Nunca mientras juegas</h3><p>Ningún anuncio en los primeros niveles ni a mitad de partida. Los vídeos con recompensa son siempre opcionales.</p></div>
+<div class="principio aparece"><span class="num">01</span><h3>Nunca mientras juegas</h3><p>Ningún anuncio en los primeros niveles ni a mitad de partida. Los videos con recompensa son siempre opcionales.</p></div>
 <div class="principio aparece"><span class="num">02</span><h3>Tu progreso es tuyo</h3><p>Sin cuentas ni registro. Tus partidas se guardan en tu teléfono, no en nuestros servidores.</p></div>
 <div class="principio aparece"><span class="num">03</span><h3>Hecho en {e(E['pais'])}</h3><p>Diseño, código, arte y música propios, desarrollados de forma independiente desde Centroamérica para el mundo.</p></div>
 </div></section>
