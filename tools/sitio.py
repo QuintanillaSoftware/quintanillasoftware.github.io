@@ -29,27 +29,27 @@ FORMULARIO = {
     "motivo": "entry.653294348",
     "mensaje": "entry.737631068",
 }
-ACTUALIZADO = "8 de diciembre de 2026"
+ACTUALIZADO = "11 de diciembre de 2026"
 E = ESTUDIO
 
 JUEGOS = {
     "constelia": {
-        "titulo": "Constelia: Puzle de estrellas",
+        "titulo": "Constelia: Puzzle de estrellas",
         "corto": "Constelia",
-        "lema": "Puzle de lógica: una estrella por fila, columna y zona. Al resolver, nace una constelación real.",
+        "lema": "Puzzle de lógica: una estrella por fila, columna y región de color. Al resolver, nace una constelación real.",
         "progreso": "El nombre de jugador que escribes (puede ser un apodo), tus cielos resueltos y en curso, tiempos, récords, rachas, culturas y fichas desbloqueadas y tus ajustes.",
-        "reglas_anuncios": "ningún anuncio en los primeros 5 cielos, nunca mientras juegas y vídeos con recompensa siempre opcionales",
+        "reglas_anuncios": "ningún anuncio en los primeros 5 cielos, nunca mientras juegas y videos con recompensa siempre opcionales",
         "compartir": "Si usas «Compartir / Retar», el juego prepara un texto con tu nombre de jugador, tu tiempo y el código del cielo, y tú eliges con qué app enviarlo. No pasa por nuestros servidores.",
         "analitica": False,
         "color": ("#1B2452", "#0B1026", "#F2C14E"),
     },
     "anil": {
-        "titulo": "Añil: Color Sort Puzzle",
+        "titulo": "Añil: Doblar, amarrar y teñir",
         "corto": "Añil",
-        "lema": "Ordena los tintes del taller en el menor número de movimientos. Cada nivel tiene un par perfecto.",
-        "progreso": "Tus niveles resueltos, movimientos y estrellas, racha del Tinte del día, monedas del taller, patrones, rutas y fichas desbloqueadas y tus ajustes.",
-        "reglas_anuncios": "ningún anuncio en los primeros 5 niveles, nunca mientras juegas y vídeos con recompensa siempre opcionales",
-        "compartir": "Si usas «Compartir», el juego prepara un texto con tu resultado del Tinte del día (número de movimientos y estrellas), y tú eliges con qué app enviarlo. No pasa por nuestros servidores.",
+        "lema": "Puzzle de teñido: dobla, amarra y tiñe la tela para lograr el diseño de cada encargo.",
+        "progreso": "Tus niveles resueltos, movidas y estrellas, la racha del encargo del día y tus ajustes.",
+        "reglas_anuncios": "ningún anuncio en los primeros 5 niveles, nunca mientras juegas y videos con recompensa siempre opcionales",
+        "compartir": "Añil no envía tus resultados a ningún lado: no tiene funciones para compartir ni publicar tu progreso.",
         "analitica": True,
         "color": ("#1A2A6C", "#0B1233", "#E9B949"),
     },
@@ -104,7 +104,7 @@ def secciones(j):
             "Los datos que recibe Google se conservan según su política. Los correos de soporte se conservan solo el tiempo necesario para atender tu caso; puedes pedir que los borremos escribiendo a " + E['correo'] + ".",
         ]),
         ("Niñas, niños y adolescentes", [
-            f"{j['corto']} es un puzle para todo público, pero no está dirigido a menores de 13 años y no recogemos a sabiendas datos de menores. Si crees que un menor nos envió datos por correo, escríbenos y los eliminaremos.",
+            f"{j['corto']} es un puzzle para todo público, pero no está dirigido a menores de 13 años y no recogemos a sabiendas datos de menores. Si crees que un menor nos envió datos por correo, escríbenos y los eliminaremos.",
         ]),
         ("Tus derechos", [
             "Puedes pedirnos información, corrección o eliminación de cualquier dato que nos hayas enviado por correo, y retirar tu consentimiento de anuncios personalizados en cualquier momento desde el juego o desde Android.",
