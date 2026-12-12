@@ -20,16 +20,20 @@ ICONOS = {
 <g fill="#F2C14E"><path class="estrella" d="M36 55l2.52 6.48L45 64l-6.48 2.52L36 73l-2.52-6.48L27 64l6.48-2.52z"/>
 <path class="estrella" d="M54 29l3.08 7.92L65 40l-7.92 3.08L54 51l-3.08-7.92L43 40l7.92-3.08z"/>
 <path class="estrella" d="M73 50l2.24 5.76L81 58l-5.76 2.24L73 66l-2.24-5.76L65 58l5.76-2.24z"/></g></svg>""",
-    # Icono de la app (v0.3.0): tela teñida de añil por dobleces, con la franja blanca del amarre y su cordón.
-    "anil": """<svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2A6C"/><stop offset="1" stop-color="#0B1233"/></linearGradient></defs>
+    # Icono de la app (v0.6.3, «Tela en la tina»): la tela colgada y teñida a medias en la tina, con la franja blanca del amarre y su moño.
+    "anil": """<svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset="1" stop-color="#F6B94F"/></linearGradient>
+<linearGradient id="gat" x1="0" y1="47" x2="0" y2="90" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3F63B0"/><stop offset="1" stop-color="#16215A"/></linearGradient>
+<clipPath id="cat"><path d="M24 24h52l1 62q-27 4-54 0z"/></clipPath></defs>
 <rect width="108" height="108" rx="24" fill="url(#ga)"/>
-<g transform="translate(54 54) scale(1.4) translate(-54 -58.5)"><g class="tela"><path fill="#F1E9D8" d="M34 32h40v44H34z"/>
-<path fill="#223A80" d="M34 32h40v9H34zM34 67h40v9H34z"/>
-<path fill="#4D72B9" d="M34 41h40v7H34zM34 60h40v7H34z"/>
-<path fill="#93B6DE" d="M34 48h16v12H34zM58 48h16v12H58z"/></g>
-<path stroke="#C8955A" stroke-width="3" stroke-linecap="round" d="M54 28v52"/>
-<path class="cordon" fill="none" stroke="#C8955A" stroke-width="2.2" stroke-linecap="round" d="M54 80q-4 6-2 10M54 80q4 6 3 11"/>
-<circle cx="54" cy="26" r="3" fill="#F0B43C"/></g></svg>""",
+<g transform="translate(54 56) scale(1.12) translate(-50 -54)"><path fill="none" stroke="#8A5A2E" stroke-width="1.6" d="M2 21q48 9 96 0"/>
+<g class="tela"><g clip-path="url(#cat)"><path fill="#FFF6E6" d="M20 20h60v72H20z"/>
+<path fill="url(#gat)" d="M20 47q10-4 20 0t20 0 20-1v49H20z"/>
+<path fill="#C9DBF0" d="M20 64q30-3 60 0v8q-30-3-60 0z"/><path fill="#FFF6E6" d="M20 66.5q30-3 60 0v3q-30-3-60 0z"/></g>
+<path fill="none" stroke="#B9814A" stroke-width="3.2" stroke-linecap="round" d="M18 67.5q32-4.3 64 0"/>
+<path fill="#B9814A" stroke="#8A5A2E" stroke-width=".8" d="M50 65.3q-9-8-11-1 2 6 11 1zm0 0q9-8 11-1-2 6-11 1z"/>
+<path class="cordon" fill="none" stroke="#B9814A" stroke-width="2.4" stroke-linecap="round" d="M49 66q-3 7-6 11M51 66q3 7 7 10"/>
+<circle cx="50" cy="65.6" r="2.6" fill="#8A5A2E"/></g>
+<g fill="#F2B33D" stroke="#C98A1E" stroke-width=".8"><rect x="30" y="18" width="6" height="12" rx="2"/><rect x="64" y="18" width="6" height="12" rx="2"/></g></g></svg>""",
 }
 
 # Lo que hace especial a cada juego (tomado de su ficha; cámbialo aquí).
@@ -49,6 +53,8 @@ DETALLES = {
         "texto": "Dobla, amarra y tiñe la tela en la tina de añil para lograr el diseño de cada encargo. Hay que pensar al revés: el dibujo solo aparece al abrir la tela.",
         "chips": ["Teñido tradicional salvadoreño", "Encargo del día", "Niveles sin fin"],
         "acento": "#E9B949",
+        # Video promocional (partida real grabada en el emulador). Quita esta línea para ocultarlo.
+        "video": ("anil/anil-promo-v0.6.3.mp4", "anil/anil-promo-v0.6.3.jpg"),
     },
 }
 
