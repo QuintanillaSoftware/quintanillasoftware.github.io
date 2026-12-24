@@ -9,3 +9,7 @@ Gratis. Aloja las políticas de privacidad de Constelia y Añil y el `app-ads.tx
 
 Para cambiar el correo o el ID de AdMob: edita el bloque ESTUDIO de `tools/sitio.py` y ejecuta `python3 tools/sitio.py`.
 En Google Play, la "web del desarrollador" de cada app debe ser https://amoisesquintanilla-create.github.io (la raíz), para que AdMob encuentre el app-ads.txt.
+
+## Medición de visitas
+
+`assets/medicion.js` muestra el aviso de cookies y, solo si el visitante acepta, carga Google Analytics (propiedad «Sitio web Quintanilla Software», ID `G-WXP6E7KE4B`). La política del sitio está en `privacidad.html`. Ambos se editan a mano, no los genera `tools/sitio.py`.
