@@ -323,7 +323,7 @@ footer .redes-mini a{width:36px;height:36px}
 
 <footer><div class="envoltura">
 <img src="assets/qs-logo.png" alt="Quintanilla Software" width="720" height="150" loading="lazy">
-<ul><li><a href="constelia/privacidad.html">Privacidad de Constelia</a></li><li><a href="anil/privacidad.html">Privacidad de Añil</a></li><li><a href="mailto:quintanillasoftware@gmail.com">Soporte</a></li></ul>
+<ul><li><a href="constelia/privacidad.html">Privacidad de Constelia</a></li><li><a href="anil/privacidad.html">Privacidad de Añil</a></li><li><a href="privacidad.html">Privacidad del sitio</a></li><li><button type="button" class="enlace-cookies" data-cookies>Cookies</button></li><li><a href="mailto:quintanillasoftware@gmail.com">Soporte</a></li></ul>
 <ul class="redes-mini"><li><a href="https://www.tiktok.com/@quintanilla.softw" target="_blank" rel="noopener" style="--marca:#25F4EE" aria-label="TikTok" title="TikTok · @quintanilla.softw"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li><li><a href="https://www.instagram.com/quintanillasoftware/" target="_blank" rel="noopener" style="--marca:#FF0069" aria-label="Instagram" title="Instagram · @quintanillasoftware"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li><li><a href="https://www.facebook.com/profile.php?id=61597620839382" target="_blank" rel="noopener" style="--marca:#0866FF" aria-label="Facebook" title="Facebook · Quintanilla Software"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li><li><a href="https://www.youtube.com/@QuintanillaSoftware" target="_blank" rel="noopener" style="--marca:#FF0000" aria-label="YouTube" title="YouTube · @QuintanillaSoftware"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a></li></ul>
 <span>© 2026 Quintanilla Software · El Salvador</span>
 </div></footer>
@@ -377,9 +377,10 @@ footer .redes-mini a{width:36px;height:36px}
       av.textContent='Se abrió tu app de correo con el mensaje listo para enviar.';return}
     var b=new URLSearchParams();['nombre','correo','motivo','mensaje'].forEach(function(k,i){b.append(ids[i],d[k])});
     bt.disabled=true;av.textContent='Enviando…';
-    fetch(acc,{method:'POST',mode:'no-cors',body:b}).then(function(){f.reset();av.textContent='¡Gracias! Recibimos tu mensaje y te responderemos pronto.'})
+    fetch(acc,{method:'POST',mode:'no-cors',body:b}).then(function(){f.reset();document.dispatchEvent(new Event('qs:mensaje'));av.textContent='¡Gracias! Recibimos tu mensaje y te responderemos pronto.'})
       .catch(function(){av.textContent='No se pudo enviar. Escríbenos a '+f.dataset.correo+'.'}).finally(function(){bt.disabled=false});
   });
 })();
 </script>
+<script src="assets/medicion.js" defer></script>
 </body></html>
