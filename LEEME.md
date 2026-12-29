@@ -1,10 +1,11 @@
 # Sitio de Quintanilla Software (GitHub Pages)
 
-Gratis. Aloja las políticas de privacidad de Constelia y Añil y el `app-ads.txt` de AdMob.
+Gratis. Aloja las políticas de privacidad de Constelia, Añil y Ceiba y el `app-ads.txt` de AdMob.
 
 - Portada: https://amoisesquintanilla-create.github.io/
 - Privacidad de Constelia: https://amoisesquintanilla-create.github.io/constelia/privacidad.html
 - Privacidad de Añil: https://amoisesquintanilla-create.github.io/anil/privacidad.html
+- Privacidad de Ceiba: https://quintanillasoftware.github.io/ceiba/privacidad.html (se edita a mano, igual que su ficha en `index.html`)
 - app-ads.txt: https://amoisesquintanilla-create.github.io/app-ads.txt
 
 Para cambiar el correo o el ID de AdMob: edita el bloque ESTUDIO de `tools/sitio.py` y ejecuta `python3 tools/sitio.py`.
