@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pupusa Perfecta</title>
+<meta name="description" content="Pupusa Perfecta, a one-tap cooking game by Quintanilla Software. Flip and serve each pupusa at just the right moment.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="lienzo" aria-label="Pupusa Perfecta"></canvas>
+<div id="marcador" hidden>
+  <div id="vidas" aria-hidden="true"></div>
+  <div id="centro"><b id="puntos">0</b><span id="ronda"></span></div>
+  <div id="racha"></div>
+</div>
+<div id="aviso" aria-live="polite"></div>
+<section id="portada" hidden>
+  <h1><span>Pupusa</span><span>Perfecta</span></h1>
+  <div class="pie"><p id="mejor"></p><button id="jugar" class="grande"></button><img class="logo" src="logo.svg" alt="Quintanilla Software" width="910" height="192"></div>
+</section>
+<section id="final" hidden>
+  <div class="tarjeta">
+    <h2 id="f-titulo"></h2>
+    <p id="f-puntos"></p>
+    <p id="f-record"></p>
+    <dl><div><dt id="t1"></dt><dd id="d1"></dd></div><div><dt id="t2"></dt><dd id="d2"></dd></div><div><dt id="t3"></dt><dd id="d3"></dd></div></dl>
+    <button id="otra" class="grande"></button>
+  </div>
+</section>
+<button id="sonido" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<script src="nucleo.js"></script>
+<script src="textos.js"></script>
+<script src="plataforma.js"></script>
+<script src="sonido.js"></script>
+<script src="arte.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
